@@ -3,8 +3,7 @@
 **Python 코드의 구현 이유를 한국어로 읽고, 변경 결과를 확인한 다음 적용하는 VS Code 확장입니다.**  
 0.21.0 Pre-release · Linux x64 / WSL2 · [설치 안내](docs/public/offline.md) · [릴리스](https://github.com/cocopo11/qagent-local/releases) · [지원](SUPPORT.md)
 
-AI가 만든 코드가 테스트를 통과해도 팀원이 “이 조건을 지우면 어떤 입력이 달라질까?”에 답하기는 어렵습니다. 프로그래밍을 공부할 때도 현업에서 점점 ai를 많이 쓰게 되면 ai가 작성한 코드를 내가 이해할 수 있을까? 라는 질문에 답하기 어려웠습니다. 이 질문에서 출발해서 만들게 된 Vs code 확장 프로그램입니다. 
-
+AI가 만든 코드가 테스트를 통과해도 팀원이 “이 조건을 지우면 어떤 입력이 달라질까?”에 답하기는 어렵습니다. 이 질문에서 출발해 설명에 원문 위치를 연결하고, 코드에서 확인한 사실과 의도에 대한 추정을 구분했습니다. 수정을 맡길 때도 원본과 제안을 같은 테스트로 비교할 수 있게 했습니다.
 ## 첫 설명까지
 
 1. VS Code 1.96 이상에서 **QAgent Local**의 Pre-release를 선택하거나 확장 메뉴의 **VSIX에서 설치**로 `qagent-local-linux-x64-0.21.0.vsix`를 엽니다. Windows에서는 [WSL 창](https://code.visualstudio.com/docs/remote/wsl)에서 Linux 쪽에 설치하세요.
