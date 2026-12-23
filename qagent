@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base="$(dirname -- "$(readlink -f -- "$0")")"
+exec /usr/bin/python3 -I -S -B -c 'import sys
+sys.path.insert(0, sys.argv.pop(1))
+from agent.repository.cli import main
+raise SystemExit(main())' "$base" "$@"

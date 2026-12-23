@@ -1,0 +1,51 @@
+name: QAgent product checks
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['LICENSE','examples/**','README.md', 'CHANGELOG.md', 'SUPPORT.md', 'docs/public/**', 'vscode/**', 'agent/**', 'tests/**', 'tools/**', '.github/workflows/product.yml']
+permissions:
+  contents: read
+concurrency:
+  group: product-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      QAGENT_CPU_ONLY: "1"
+      QAGENT_DISABLE_MODEL_EXECUTION: "1"
+      QAGENT_ALLOW_MODEL_EXECUTION: "0"
+      CUDA_VISIBLE_DEVICES: ""
+      NVIDIA_VISIBLE_DEVICES: void
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - name: Test transfers and profiles
+        run: |
+          /usr/bin/python3 -B -m unittest discover -s tests -p test_asset18r.py
+          /usr/bin/python3 -B -m unittest discover -s tests -p test_distribution19.py
+          /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*191.py'
+          /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*19b.py'
+          /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*20.py'
+      - name: Build and test extension
+        working-directory: vscode
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+          npm run package
+      - name: Verify release candidate without publishing
+        run: |
+          python3 -B tools/product19.py
+          cd vscode
+          sha256sum -c qagent-local-linux-x64-*.vsix.sha256

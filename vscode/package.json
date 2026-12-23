@@ -1,0 +1,457 @@
+{
+  "name": "qagent-local",
+  "publisher": "qagent-lab",
+  "displayName": "QAgent Local",
+  "version": "0.21.0",
+  "description": "Python 호출 관계와 구현 이유를 한국어로 확인하세요. 로컬 모델을 연결하면 리뷰와 수정안을 받고 Diff, 격리 테스트, 승인 적용과 복원을 진행할 수 있습니다.",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Testing"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onView:qagentLocal.chat"
+  ],
+  "scripts": {
+    "compile": "python3 -B ../tools/engine15.py && tsc -p .",
+    "test": "npm run compile && node --test --test-concurrency=1 test/*.test.cjs",
+    "package": "npm run compile && vsce package --no-dependencies --pre-release --target linux-x64"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.96.0",
+    "@vscode/vsce": "4.1.1",
+    "jsdom": "31.3.0",
+    "typescript": "5.9.3",
+    "playwright-core": "1.66.1"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "qagentLocal",
+          "title": "QAgent",
+          "icon": "media/agent.svg"
+        }
+      ]
+    },
+    "views": {
+      "qagentLocal": [
+        {
+          "type": "webview",
+          "id": "qagentLocal.chat",
+          "name": "대화"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "qagentLocal.assets",
+        "title": "모델 관리",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.resetSetup",
+        "title": "연결 설정 초기화",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.open",
+        "title": "대화 열기",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.newChat",
+        "title": "새 대화",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.history",
+        "title": "대화 이력",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.context",
+        "title": "문맥 파일 추가",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.index",
+        "title": "색인 갱신",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.ask",
+        "title": "현재 파일 또는 선택 영역에 질문",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.explain",
+        "title": "현재 함수 설명",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.review",
+        "title": "파일 또는 선택 영역 리뷰",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.reviewFunction",
+        "title": "현재 함수 리뷰",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.reviewFiles",
+        "title": "여러 파일 리뷰",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.gitReview",
+        "title": "Git 변경 리뷰",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.plan",
+        "title": "수정 계획",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.edit",
+        "title": "수정 제안",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.generate",
+        "title": "코드 생성",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.testgen",
+        "title": "테스트 생성",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.refactor",
+        "title": "리팩토링 제안",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.diff",
+        "title": "변경 사항 보기",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.previous",
+        "title": "이전 버전 비교",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.test",
+        "title": "기준선 또는 제안 테스트",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.fix",
+        "title": "격리 실패 자동 수정",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.check",
+        "title": "적용 전 검사",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.apply",
+        "title": "전체 변경 승인 및 적용",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.patch",
+        "title": "검증된 패치 내보내기",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.undo",
+        "title": "되돌리기",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.recover",
+        "title": "미완료 작업 복구",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.reject",
+        "title": "제안 거절",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.regenerate",
+        "title": "제안 다시 생성",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.cancel",
+        "title": "실행 중단",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.model",
+        "title": "모델과 서버 상태",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.switch",
+        "title": "서버 시작 · 전환 · 종료",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.reconnect",
+        "title": "엔진 다시 연결",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.settings",
+        "title": "설정 열기",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.buffer",
+        "title": "편집기 버퍼에 적용 (저장 안 함)",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.engine",
+        "title": "신뢰하는 엔진 폴더 선택",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.doctor",
+        "title": "설치 및 실행 제한 진단",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.provider",
+        "title": "공급자 및 모델 선택",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.revoke",
+        "title": "전송 철회 및 세션 종료",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.credential",
+        "title": "선택한 공급자 인증 관리",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.why",
+        "title": "왜 이렇게 구현했나요?",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.whyGit",
+        "title": "Git 변경 이유 보기",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.whyFile",
+        "title": "현재 파일 구현 이유",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.whyDiff",
+        "title": "변경 구간 설명",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.builtin",
+        "title": "내장 엔진으로 재설정",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.help",
+        "title": "사용 방법",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.enableExecution",
+        "title": "모델 실행 허용",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.disableExecution",
+        "title": "모델 실행 차단",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.localSetup",
+        "title": "로컬 모델 설정 시작",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.hardware",
+        "title": "CPU · RAM · GPU · VRAM 확인",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.catalog",
+        "title": "Qwen4 설치 및 복구",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.verifyModel",
+        "title": "로컬 모델 무결성 검사",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.sampleOpen",
+        "title": "예제 프로젝트 열기",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.runtime",
+        "title": "llama.cpp 실행 환경 설치",
+        "category": "QAgent"
+      },
+      {
+        "command": "qagentLocal.connectionTest",
+        "title": "모델 연결 검사",
+        "category": "QAgent"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "qagentLocal.actions",
+        "label": "QAgent"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "qagentLocal.why",
+          "group": "navigation@0"
+        },
+        {
+          "submenu": "qagentLocal.actions",
+          "group": "navigation@80",
+          "when": "resourceScheme == file && isWorkspaceTrusted"
+        }
+      ],
+      "qagentLocal.actions": [
+        {
+          "command": "qagentLocal.explain",
+          "group": "navigation@1"
+        },
+        {
+          "command": "qagentLocal.ask",
+          "group": "navigation@2"
+        },
+        {
+          "command": "qagentLocal.review",
+          "group": "navigation@3"
+        },
+        {
+          "command": "qagentLocal.edit",
+          "group": "navigation@4"
+        },
+        {
+          "command": "qagentLocal.refactor",
+          "group": "navigation@5"
+        },
+        {
+          "command": "qagentLocal.testgen",
+          "group": "navigation@6"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "qagentLocal.reviewFiles",
+          "when": "resourceScheme == file && !explorerResourceIsFolder"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "qagentLocal.whyDiff",
+          "when": "resourceScheme == qagent-preview && isInDiffEditor",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "QAgent",
+      "properties": {
+        "qagentLocal.engineRoot": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "신뢰하는 QAgent 설치 폴더의 WSL 절대 경로. 작업 공간 설정은 사용하지 않습니다."
+        },
+        "qagentLocal.saveHistory": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "description": "대화 원문과 모델 답변을 로컬에 보관합니다. 민감한 코드가 포함될 수 있습니다."
+        },
+        "qagentLocal.attempts": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 3,
+          "description": "격리 검사를 통한 최대 자동 수정 횟수"
+        },
+        "qagentLocal.allowModelExecution": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "ignoreSync": true,
+          "description": "이 호스트의 신뢰한 모든 프로젝트에서 모델 실행을 허용합니다. 기본 차단이며 CPU 전용·시뮬레이션 잠금이 우선합니다. 전송 동의는 매 요청마다 따로 받습니다."
+        }
+      }
+    }
+  },
+  "keywords": [
+    "Python",
+    "Korean",
+    "한국어",
+    "code review",
+    "Explain Why",
+    "GGUF",
+    "llama.cpp",
+    "Qwen",
+    "local AI",
+    "WSL",
+    "refactoring",
+    "unit testing"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#102B38",
+    "theme": "dark"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cocopo11/qagent-local",
+    "directory": "vscode"
+  },
+  "homepage": "https://github.com/cocopo11/qagent-local#readme",
+  "bugs": {
+    "url": "https://github.com/cocopo11/qagent-local/issues"
+  }
+}

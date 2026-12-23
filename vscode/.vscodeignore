@@ -1,0 +1,15 @@
+**/*
+!dist/*.js
+!media/agent.svg
+!media/chat.css
+!media/icon.png
+!LICENSE
+!CHANGELOG.md
+!SUPPORT.md
+!THIRD_PARTY_NOTICES.md
+!README.md
+!package.json
+
+!dist/builtin.json
+!engine/**
+!dist/portfolio.json

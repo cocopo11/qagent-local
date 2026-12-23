@@ -1,0 +1,13 @@
+node_modules/
+vscode/engine/
+vscode/dist/
+*.vsix
+.env*
+*.pem
+__pycache__/
+*.gguf*
+*.safetensors
+*.pt
+runs/
+data/
+review/
