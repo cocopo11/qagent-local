@@ -1,5 +1,16 @@
 **/*
-!dist/*.js
+!dist/buffer.js
+!dist/chat.js
+!dist/core.js
+!dist/distribution.js
+!dist/extension.js
+!dist/execution.js
+!dist/history.js
+!dist/install.js
+!dist/profiles.js
+!dist/tour.js
+!dist/transfer.js
+!dist/view.js
 !media/agent.svg
 !media/chat.css
 !media/icon.png

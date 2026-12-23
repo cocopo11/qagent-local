@@ -38,14 +38,16 @@ jobs:
           /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*191.py'
           /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*19b.py'
           /usr/bin/python3 -B -m unittest discover -s tests -p 'test_*20.py'
+          /usr/bin/python3 -B -m unittest discover -s tests -p test_windows22.py
+          /usr/bin/python3 -B -m unittest discover -s tests -p test_win_ai22.py
       - name: Build and test extension
         working-directory: vscode
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npm test
-          npm run package
+          npm run package:all
       - name: Verify release candidate without publishing
         run: |
           python3 -B tools/product19.py
           cd vscode
-          sha256sum -c qagent-local-linux-x64-*.vsix.sha256
+          sha256sum -c qagent-local-*-x64-*.vsix.sha256

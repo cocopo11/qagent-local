@@ -31,9 +31,9 @@
     "agent/local/provider.py": "624f1a360de0b1c3ef8c52006ca8b8d2329a03726f80ef495ce3a2696b2f0fda",
     "agent/local/server.py": "8486ac0b5ad8a74041dbf4befa654de28663a628ea41ca96d9b3728fb894d838",
     "agent/managed.py": "3251422e22782d3ffb5c3d02bfc6a84e041f69eb7bf15e19171c14efb1f6c9ca",
-    "agent/model_catalog.py": "f62dea3ecf1cc14b8b041b2a692946495e753773d3d2a59c6a2c9a626a0d825c",
+    "agent/model_catalog.py": "b512258ffc641bac64c3d966f442c66af75429dec3693fddc97791a22b783c3b",
     "agent/model_store.py": "57fff8682b7741e6820e78bf8e380408d75975cd81b2b98da947f8297dae2368",
-    "agent/pinned.py": "20f7d01ae1f92807b65e6431ba1d512af6180bcb496f8070e7de6e6f81517a60",
+    "agent/pinned.py": "cdd818d755eddaf5c30822af9d09758a3b74467a34d8ee91d71c1183e68dc5a5",
     "agent/proposal/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "agent/proposal/authority.py": "3acc352b347de8760be6c32456af4c1f976418ced48d04a5d62669eb1cc442a0",
     "agent/proposal/expectations.py": "31ebe395924fe6c79c4fb39fa426484956daf3c73c9c388eb5491a2ec873c178",
@@ -47,7 +47,7 @@
     "agent/repository/__init__.py": "29f75b713c7c8675faa0e2fd740f37f66bbedc814fc13e2f60040122765136a5",
     "agent/repository/cli.py": "849c5c4f0600c3bcdc68077ec145a68f11cfe26cd2f41b272eef7ea53c2dcd8b",
     "agent/repository/context.py": "06930887926ad15193874378c49e041d27c7f39fcaf60dbb40500e9999dc4f1c",
-    "agent/repository/explorer.py": "275966cc6dffe9ca87833ecbe8a200e42074b0f304946f7ab33f02ec83526c47",
+    "agent/repository/explorer.py": "c2073df033c2b7d62ed06cc71ed42f46e9a4340d8398efb4338eb643764a9fed",
     "agent/repository/fragments.py": "6eaee9929d631814d083881c5d9bba87350a9abbda718efadb4b541950bdb450",
     "agent/repository/git.py": "f8d1368f918e47441308b372a6a7fd85554d99b4a44ee9a2abc69a782341f197",
     "agent/repository/graph.py": "3b4a026af2f5de5e3371c26747e88ea3b2d6c5313d1b5fd1fca54d473d6332d0",
@@ -78,8 +78,8 @@
     "agent/verification/sandbox.py": "615c029c14b6c9bad062f0fbb20951c667f774e8392bb4b0faf8fc681abbd019",
     "agent/verification/session.py": "34c4875c23db552a5c51ce96a9cfbf7e74dbc8baa980bf51246b9eee81d7a794",
     "agent/verification/worker.py": "d7b5fb2dd7ac3732cf78cf486e5232c6a11b9cbdf85d4047f298d4fcb75c2cd8",
-    "agent/version.py": "76ff776c2dafc3c4b9ce803a02dc887279155437b591902954a6ad95f6b6787a",
-    "agent/why.py": "ec46d354caf436e18380bcc7f94b131e2d6f087c2533ea2f319f89f1781ef69a",
+    "agent/version.py": "e3680b5ce8057743ddec38f07ec383e033b6489ce93ce379c53663b0179243a8",
+    "agent/why.py": "54c396a08021d5ab6e1998d7b5722ed95980778d55ffe9000ed82244688186fa",
     "agent/why_context.py": "9687856d75451f6b15978fdbc964a93ff6828dab7609ac4883b85dfa89cef41d",
     "agent/why_flow.py": "4ff084e4b33a35519bd96914472dd69c91775215c36c0dd8a26b40de7836b586",
     "agent/why_graph.py": "d34cee3a3b5723e679058c7bf8ac6950d65d277035d6d5ec3be126ee006c38b5",
@@ -99,5 +99,5 @@
     "3.12",
     "3.13"
   ],
-  "version": "0.21.0"
+  "version": "0.21.12"
 }

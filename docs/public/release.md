@@ -1,20 +1,17 @@
-# QAgent Local v0.21.0 · Pre-release
+# QAgent Local v0.21.12 · Pre-release
 
-Python 코드에서 한 조건이 결과를 어떻게 바꾸는지 직접 확인해 보세요. **QAgent → 예제 프로젝트 열기 → 예제 열기**로 시작합니다. 별도 프로젝트나 AI 모델 없이 임시 예제에서 계산과 호출 관계, 중복 처리 변경 전후를 확인할 수 있습니다.
+Windows 11 x64에서 WSL 없이 Python 구현 이유를 한국어로 확인하세요. **QAgent → 예제 프로젝트 열기**를 선택한 뒤 중복 처리와 호출, 변경 전후 Diff를 확인합니다.
 
-- 한국어 시작 화면에서 기본 분석, 내 컴퓨터에서 AI 실행, 기존 모델 연결을 선택합니다.
-- 승인 후 장치와 설치 공간을 진단합니다. 지원하는 고사양 환경에서 고정된 실행 환경과 분할 GGUF의 설치를 돕습니다.
-- 생성 테스트의 단순 기대값을 공개 계약과 대조하고, Explain Why의 요청 길이와 파일 인용을 검사합니다.
-- VS Code 종료 시 해제된 진단 목록을 다시 참조하는 문제를 수정했습니다.
+- Windows의 함수·여러 파일·Git 리뷰에서 모델이 인용한 위치를 승인한 원문과 대조합니다. 코드가 다른 한 줄에서만 발견되면 해당 위치와 버전을 답변 위에 표시합니다.
+- Windows에서 현재 파일, 두 파일과 수정안의 차이, Git 변경 구간을 설명합니다. 로컬 모델을 선택하면 여러 파일과 Git 변경 리뷰를 요청할 수 있습니다. Git 기능에는 Git for Windows x64 기본 설치와 일반 .git 폴더가 필요합니다. 먼저 파일과 전송 내용을 확인하세요.
+- Windows에서는 저장 후 원문 복원과 선택적인 WSL2 프로젝트 테스트를 지원합니다. 복원본은 적용할 때 동의한 경우에만 파일별 하나를 VS Code의 암호화 저장소에 보관합니다. 복원은 검토와 승인 후 편집기에 반영하며 저장은 직접 합니다.
+- 프로젝트 검사는 기존 입력 예시 통과 후 선택합니다. 승인한 경우 원본과 변경안에서 동일한 테스트를 수집하고 변경안의 전부 통과를 확인해야 적용할 수 있습니다.
+- Windows용 `qagent-local-win32-x64-0.21.12.vsix`에는 정적 분석과 선택적인 로컬 AI 기능이 들어 있습니다. VS Code 1.96 이상과 공식 Python 3.12~3.14 x64, SQLite FTS5가 필요합니다. 보유한 CPU용 llama-server.exe와 GGUF로 함수 리뷰와 구현을 요청하고 예시를 대조한 뒤 미저장 편집기에 적용하거나 되돌릴 수 있습니다. 실제 Python 격리 검사는 WSL2가 필요합니다. 0.21.3에서 Windows CPU용 Qwen4 추론을 확인했습니다. 실험용 CUDA 경로는 단일 RTX 5090과 지정된 GGUF, 기본 WSL2 배포판이 필요합니다.
+- **모델 설치 및 관리**에서 CPU 또는 CUDA용 llama.cpp b13435와 Qwen4 두 조각을 설치할 수 있습니다. GGUF 이어받기와 SHA-256 확인, 실행 환경별 삭제를 지원합니다. 설치와 실행 승인은 분리됩니다.
+- Windows 0.21.9에서는 검수용 VS Code 프로필로 실제 CUDA 실행 환경을 설치하고 WSL 캐시에서 준비한 GGUF 중간본의 마지막 64 MiB를 이어받았습니다. RTX 5090에 24개 레이어를 배치하고 리뷰·수정·생성을 확인했습니다. Windows 0.21.10에서는 기존 설치본으로 합성 함수 한 건의 GPU 수정, 저장과 재시작 후 복원을 확인했습니다. Windows 0.21.11에서는 실제 GPU로 합성 리뷰 3건을 실행했습니다. 세 결함을 모두 짚었지만 한 답변에서 호출 줄을 잘못 안내했습니다. 전체 모델 다운로드와 0.21.12의 실제 GPU 실행은 미검증입니다.
+- Windows의 **기존 서버 연결**로 미리 실행한 로컬 llama.cpp에 연결할 수 있습니다. 같은 계정, 127.0.0.1 전용 포트, 인증 키, 단일 GGUF와 기본 WSL2 공유 잠금이 필요합니다. 사용자 서버의 GPU 사용 여부는 확인하지 않습니다.
+- Windows에서는 계산 목록 개수만으로 CUDA 시작을 막지 않습니다. 다른 앱이 GPU 메모리를 사용하면 실행 도중 메모리가 부족할 수 있습니다. CUDA 메모리 할당 실패를 감지하면 QAgent가 시작한 서버만 종료합니다. 기존 공유 잠금과 WSL2 작업 검사, 자원 기준, 사용자 승인은 유지합니다.
+- Windows의 **GPU 점유 진단**으로 관측한 엔진 종류, 대상 프로세스 수, 표본 오류와 차단된 이유를 확인하세요. 사용자가 승인할 때만 한 번 측정하며 모델을 로드하거나 자동으로 재시도하지 않습니다.
+- Linux 및 WSL2의 Linux 창에서는 `qagent-local-linux-x64-0.21.12.vsix`와 시스템 Python 3.12 또는 3.13을 사용합니다. 모델 연결과 적용에는 기존 승인 정책이 적용됩니다. 이 버전의 GPU 추론 및 실제 모델 자동 설치는 미검증입니다.
 
-## 설치와 업그레이드
-
-Linux x64 또는 WSL2의 Linux 창에서 VS Code 1.96 이상, 시스템 Python 3.12 또는 3.13과 SQLite FTS5가 필요합니다. **VSIX에서 설치**로 `qagent-local-linux-x64-0.21.0.vsix`를 선택하거나 Marketplace에서 `qagent-lab.qagent-local`의 Pre-release를 선택하세요. 0.20.0을 사용했다면 새 창에서 기존 프로필과 실행 설정을 확인하세요. 관리 서버는 재시작 시 승인이 필요합니다.
-
-직접 빌드하려면 `source-0.21.0.zip`과 [재빌드 안내](https://github.com/cocopo11/qagent-local/blob/main/docs/public/offline.md)를 이용합니다. 배포 파일을 모두 받은 폴더에서 `sha256sum -c SHA256SUMS`로 검증할 수 있습니다. 해시 목록의 출처도 확인하세요.
-
-생성·리뷰·수정은 사용자가 연결한 모델이 필요합니다. 가중치, 어댑터와 llama.cpp는 패키지에 없습니다. AI 설명과 테스트의 정확성을 직접 확인하세요.
-
-**실험적 기능** · 0.21.0에서 llama.cpp와 모델의 자동 설치는 모의 전송과 합성 파일로 검사했습니다. 실제 배포본의 자동 설치와 이 버전의 GPU 추론은 미검증입니다.
-
-[변경 이력](https://github.com/cocopo11/qagent-local/blob/main/CHANGELOG.md) · [지원](https://github.com/cocopo11/qagent-local/blob/main/SUPPORT.md) · [MIT](https://github.com/cocopo11/qagent-local/blob/main/LICENSE)
+[설치 및 재빌드](https://github.com/cocopo11/qagent-local/blob/main/docs/public/offline.md) · [지원](https://github.com/cocopo11/qagent-local/blob/main/SUPPORT.md) · [MIT](https://github.com/cocopo11/qagent-local/blob/main/LICENSE)

@@ -1,5 +1,7 @@
 # 3분 시연
 
+Windows에서는 **예제 프로젝트 열기 → 중복 처리와 호출 → 변경 전후 Diff**를 선택하세요. 저장한 파일의 변경을 설명하려면 **두 파일의 변경 설명**에서 기준과 변경 파일을 순서대로 고르세요. [Git 영역 비교와 리뷰](offline.md#win-review)에는 Git for Windows가 필요합니다. 아래 터미널 명령은 Linux용입니다.
+
 **바로 체험** · QAgent에서 **예제 프로젝트 열기 → 예제 열기**를 선택하면 임시 예제를 실제로 분석합니다. 합계 5를 확인한 뒤 여러 파일의 중복 처리 보기와 변경 비교를 차례로 누르세요. 다음은 같은 예제를 직접 탐색하는 방법입니다.
 
 ## 0분부터 1분까지 · 입력을 따라가기
@@ -22,7 +24,7 @@ balance.py에서 `sumpos([2,-1,3])의 계산 과정을 보여 주세요`라고 �
 sample=$(python3 -B tools/sample12.py)
 profile=$(mktemp -d)
 export QAGENT_DEV_FIXTURE=1 ELECTRON_DISABLE_GPU=1 LIBGL_ALWAYS_SOFTWARE=1
-code --disable-gpu --user-data-dir "$profile/user" --extensions-dir "$profile/ext" --install-extension vscode/qagent-local-linux-x64-0.21.0.vsix
+code --disable-gpu --user-data-dir "$profile/user" --extensions-dir "$profile/ext" --install-extension vscode/qagent-local-linux-x64-0.21.12.vsix
 code --disable-gpu --user-data-dir "$profile/user" --extensions-dir "$profile/ext" "$sample"
 ```
 

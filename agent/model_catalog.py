@@ -4,6 +4,13 @@ import json
 import re
 
 
+# Shared by the Linux installer, Windows store and Windows CUDA verifier.
+QWEN4_PARTS = (
+    (24719106144,'df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6'),
+    (11520258240,'419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4')
+)
+
+
 def fingerprint(record):
     data=json.dumps(record,sort_keys=True,separators=(',',':'),ensure_ascii=True)
     return sha256(data.encode()).hexdigest()

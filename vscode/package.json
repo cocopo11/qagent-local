@@ -2,7 +2,7 @@
   "name": "qagent-local",
   "publisher": "qagent-lab",
   "displayName": "QAgent Local",
-  "version": "0.21.0",
+  "version": "0.21.12",
   "description": "Python 호출 관계와 구현 이유를 한국어로 확인하세요. 로컬 모델을 연결하면 리뷰와 수정안을 받고 Diff, 격리 테스트, 승인 적용과 복원을 진행할 수 있습니다.",
   "engines": {
     "vscode": "^1.96.0"
@@ -29,7 +29,9 @@
   "scripts": {
     "compile": "python3 -B ../tools/engine15.py && tsc -p .",
     "test": "npm run compile && node --test --test-concurrency=1 test/*.test.cjs",
-    "package": "npm run compile && vsce package --no-dependencies --pre-release --target linux-x64"
+    "package": "npm run compile && vsce package --no-dependencies --pre-release --target linux-x64",
+    "package:windows": "npm run compile && python3 -B ../tools/platform22.py",
+    "package:all": "npm run package && python3 -B ../tools/platform22.py"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

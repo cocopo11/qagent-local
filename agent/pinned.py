@@ -4,7 +4,7 @@ import http.client
 import re
 from urllib.parse import urlsplit
 from agent.execution import require_execution
-from agent.model_catalog import validate
+from agent.model_catalog import QWEN4_PARTS, validate
 
 REPO = 'unsloth/Qwen4-35B-A3B-GGUF'
 REV = '3260a77d6f04ad2a5b227b1915b6a1d148140fad'
@@ -12,9 +12,7 @@ MODEL = 'Qwen4-35B-A3B-UD-Q4_K_XL'
 ID = MODEL.lower()
 FILES = [
     dict(name=f'{ID}-{i:05}-of-00002.gguf', size=n, sha256=h)
-    for i,(n,h) in enumerate((
-        (24719106144,'df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6'),
-        (11520258240,'419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4')),1)
+    for i,(n,h) in enumerate(QWEN4_PARTS,1)
 ]
 MODEL_DOC = dict(schema=1,kind='model',id=ID,profile='high',version='1.0.0',revision=REV,
                  license='Apache-2.0',backends={'llama.cpp':'b13435'},format='GGUF',

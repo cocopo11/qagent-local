@@ -4,13 +4,16 @@ import re
 import secrets
 import ast
 
-from agent.apply.transaction import require
-from agent.repository.git import git_info, changesets
+import json
 from agent.repository.graph import references
-from agent.terminal.tools import allowed,guard,own,protected,compact
-from agent.verification.session import valid,protected_test
+from agent.repository.explorer import SECRET, classify
 from .why_flow import Flow,first,DEFS
 from .why_rules import LEVELS,FOCUS,tree_of,enclosing,analyze
+
+
+def require(value,message):
+    if not value:
+        raise ValueError(message)
 
 
 def digest(text):
@@ -18,6 +21,8 @@ def digest(text):
 
 
 def source(s,p):
+    from agent.repository.git import git_info
+    from agent.terminal.tools import own,protected
     area=p.get('git')
     issue=None
     v=None
@@ -61,16 +66,38 @@ def source(s,p):
     return files[0],'','','WORKTREE',s.repo.body(path),None,issue
 
 
-def build(s,task,p):
+def build(s,task,p,*,snapshot=False,comparison=None):
+    # A snapshot has no Git, proposal, test execution, provider or mutation services.
+    if snapshot:
+        from contextlib import nullcontext as allowed
+        def guard(text):
+            require(not SECRET.search(text),'민감한 내용 차단')
+            return text.replace('<|','< |').replace('|>','| >')
+        def protected_test(path):
+            return classify(path,'')[1]
+    else:
+        from agent.repository.git import git_info, changesets
+        from agent.terminal.tools import allowed,guard
+        from agent.verification.session import valid,protected_test
     level=p.get('level','developer')
     focus=p.get('focus','why')
     require(level in LEVELS and focus in FOCUS,'설명 수준 또는 관점 오류')
     question=guard(p.get('text','')).strip()
     require(len(question)<=2000,'설명 질문은 최대 2000자입니다.')
-    path,old,left,version,right,v,issue=source(s,p)
+    if snapshot:
+        path=p['path']
+        old,left,version,right,v,issue='','','WORKTREE',s.repo.body(path),None,None
+    else:
+        path,old,left,version,right,v,issue=source(s,p)
     guard(left)
     guard(right)
-    hunks=changesets(left,right) if old else []
+    if comparison is not None:
+        require(snapshot,'비교 원문은 읽기 전용 분석에만 사용합니다.')
+        old,left,version,right,hunks=comparison
+        guard(left)
+        guard(right)
+    else:
+        hunks=changesets(left,right) if old else []
     idx=p.get('hunk',0)
     if old:
         require(type(idx) is int and 0<=idx<len(hunks),'변경 구간 번호 확인')
@@ -79,7 +106,7 @@ def build(s,task,p):
         start,end=h[side+'_start'],h[side+'_end']
     body,ver=(left,old) if old and not h['new_start'] else (right,version)
     lines=body.splitlines()
-    tree=tree_of(body) if path.endswith('.py') else None
+    tree=tree_of(body) if (path.lower() if snapshot else path).endswith('.py') else None
     if not old:
         start,end=p.get('range') or [1,len(lines)]
         cursor=issue['proof']['line'] if issue else p.get('cursor')
@@ -182,9 +209,9 @@ def build(s,task,p):
                     if any(re.search(r'(?<!\w)'+re.escape(n)+r'(?!\w)',line) for n in related_names):
                         add('문서','stated','이름 언급 · 계약 미확인 · '+line[:220],i,file=f,src=doc)
                         break
-        for c in git_info(s.repo,path=path,limit=2,soft=True).get('commits',[]):
+        for c in ([] if snapshot else git_info(s.repo,path=path,limit=2,soft=True).get('commits',[])):
             add('Git 기록','stated','파일 이력 · '+c['commit']+' · '+c['subject'])
-    if v or ver=='WORKTREE':
+    if not snapshot and (v or ver=='WORKTREE'):
         for run in reversed(list(s.runs.values())):
             if run['selected']==(v.label if v else '') and valid(s,run):
                 from agent.ide.service import test_status
@@ -225,18 +252,18 @@ def build(s,task,p):
               'calls':['호출 관계','호출'],'easy':['실행 예시','쉽게 보기'],'why':['제안 이유','파일 요약','계약 대조','선택 이유','역할','흐름','설계','경계 조건']}[focus]
     if question and focus=='easy' and calculated is None and not any(i['topic'] in ('실행 예시','입력 추적') for i in items):
         priority=['계산 한계']+priority
-        add('계산 한계','unknown','이 경로의 결과를 정적으로 확정할 수 없습니다. 호출과 예외 조건은 모델 상세 요청에서 별도로 확인하세요.')
+        add('계산 한계','unknown','이 경로의 결과를 정적으로 확정할 수 없습니다. 호출과 예외 조건은 별도로 확인하세요.' if snapshot else '이 경로의 결과를 정적으로 확정할 수 없습니다. 호출과 예외 조건은 모델 상세 요청에서 별도로 확인하세요.')
     if focus in ('tests' ,'calls','alternatives','impact') and not any(i['topic'] in priority for i in items):
         add(priority[0],'unknown','이 범위에서는 관련 근거를 찾지 못했습니다.')
     if focus=='why' and re.search('작성자.*의도|의도|누가|실제 목적',question):
         priority=['명시된 설명','주석','확인할 점']+priority
-        next(i for i in items if i['topic']=='확인할 점')['text']+=' 관련 설계 문서가 있다면 모델 상세 요청에서 대조하세요.'
+        next(i for i in items if i['topic']=='확인할 점')['text']+=(' 관련 설계 문서가 있다면 직접 대조하세요.' if snapshot else ' 관련 설계 문서가 있다면 모델 상세 요청에서 대조하세요.')
     elif focus=='why' and re.search('재할당|대입|변수|저장',question):
         priority=['데이터 변화','실행 예시']+priority
     elif focus=='why' and re.search('분기|조건|예외|조기 반환',question):
         priority=['경계 조건','흐름']+priority
     elif question and calculated is None and focus=='why' and not re.search('구현|왜|이유|설명|근거|동작|역할|큐|스택|방문|캐시|조건|코드',question):
-        add('오프라인 한계','unknown','이 질문은 현재 정적 규칙으로 답하기 어렵습니다. 원하는 경우 모델 상세 요청을 선택하세요.')
+        add('오프라인 한계','unknown','이 질문은 현재 정적 규칙으로 답하기 어렵습니다.'+('' if snapshot else ' 원하는 경우 모델 상세 요청을 선택하세요.'))
         priority=['오프라인 한계']+priority
     if level=='beginner' and focus in ('why','easy'):
         priority=['실행 예시','쉽게 보기']+priority
@@ -280,12 +307,13 @@ def build(s,task,p):
             if len(literal)>4096:continue
             add('원문','fact','',node.lineno,node.end_lineno)
             items.pop()
-    token=digest(compact([target,links,digest(left),digest(right),[i for i in items if i['topic']=='Git 기록']]))
+    token=digest(json.dumps([target,links,digest(left),digest(right),[i for i in items if i['topic']=='Git 기록']],ensure_ascii=False,separators=(',',':')))
     return dict(target=target,required=required,missing=missing,calculated=calculated,items=items,links=links,quiz=quiz,level=LEVELS[level],focus=FOCUS[focus],
                 text=f'{path} · {ver} L{start}–{end}\n'+items[0]['text'],revision=token),bodies
 
 
 def explain(s,task,op,params):
+    from agent.terminal.tools import guard
     p=dict(params)
     require(p.get('expected',s.link_stamp())==s.link_stamp(),'근거 만료')
     key=p.get('follow')
