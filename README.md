@@ -2,7 +2,7 @@
 
 **QAgent Local은 Python 코드가 어떻게 동작하는지 한국어로 설명해 주는 VS Code 확장 프로그램입니다.**
 
-프로그래밍을 공부하면서 AI가 짠 코드를 볼 때마다 이런 의문이 들었습니다. **“이 조건을 빼면 뭐가 달라질까?”** 그 답을 코드 옆에서 바로 확인하고 싶어 QAgent를 만들었습니다.
+프로그래밍을 공부하면서 AI가 짠 코드를 볼 때마다 이런 의문이 들었습니다. **“AI가 짠 이 코드를 내가 이해할 수 있을까? 왜 이런 코드를 짠 걸까?”** 그 답을 코드 옆에서 바로 확인하고 싶어 QAgent를 만들었습니다.
 
 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=qagent-lab.qagent-local) · [GitHub 다운로드](https://github.com/cocopo11/qagent-local/releases/tag/v0.21.12) · [설치 안내](docs/public/offline.md)
 
